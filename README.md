@@ -1,6 +1,6 @@
-# open-letter
+# swiss-faculty-on-ai-risks.github.io
 
-Served at https://tillwenke.github.io/open-letter/
+Served at https://swiss-faculty-on-ai-risks.github.io/
 
 - `index.html` – the open letter page (style modelled on ai-security-letter.org)
 - `statement.pdf` – downloadable PDF
