@@ -1,6 +1,6 @@
-# swiss-faculty-on-ai-risks.github.io
+# swiss-academia-on-ai-risks.github.io
 
-Served at https://swiss-faculty-on-ai-risks.github.io/
+Served at https://swiss-academia-on-ai-risks.github.io/
 
 - Signing form (Tally): https://tally.so/r/Gez9Wj – linked from the "Sign the letter" button on the page
 - `index.html` – the open letter page (style modelled on ai-security-letter.org)
