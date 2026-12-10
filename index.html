@@ -48,6 +48,12 @@
   li { margin-bottom: .5rem; }
   .signatories { margin-top: 2rem; border-top: 1px solid #dee2e6; padding-top: 1.5rem; }
   h2 { font-size: 1.25rem; font-weight: bold; margin: 0 0 1rem; }
+  details.lang-version > summary { cursor: pointer; list-style: none; }
+  details.lang-version > summary::-webkit-details-marker { display: none; }
+  details.lang-version > summary h2 { display: inline; margin: 0; }
+  details.lang-version > summary::after { content: " ▸"; color: #6c757d; }
+  details.lang-version[open] > summary::after { content: " ▾"; }
+  details.lang-version[open] > summary { margin-bottom: 1rem; }
   h3 { font-size: 1rem; font-weight: bold; margin: 1.25rem 0 .25rem; }
   .list-unstyled { list-style: none; padding-left: 0; }
   .media-list li { margin-bottom: .1rem; }
@@ -81,13 +87,13 @@
 
   <p class="sign-cta"><a class="sign-btn" href="https://tally.so/r/Gez9Wj">Sign the letter</a></p>
 
-  <div class="signatories" id="de" lang="de">
-    <h2>Deutsch</h2>
+  <details class="signatories lang-version" id="de" lang="de">
+    <summary><h2>Deutsch</h2></summary>
     <p class="muted">Die deutsche Fassung folgt in Kürze.</p>
-  </div>
+  </details>
 
-  <div class="signatories" id="fr" lang="fr">
-    <h2>Français</h2>
+  <details class="signatories lang-version" id="fr" lang="fr">
+    <summary><h2>Français</h2></summary>
     <h3>Lettre ouverte sur les risques liés à l’IA du corps académique suisse</h3>
     <p class="muted">Décembre 2026</p>
     <blockquote>« Atténuer les risques catastrophiques pour l’humanité liés à l’IA de pointe devrait être une priorité mondiale, aux côtés d’autres risques à l’échelle de la société tels que les pandémies et la guerre nucléaire. »</blockquote>
@@ -100,12 +106,12 @@
     <li><strong>Évaluation et vérification externes.</strong> Conformément au point précédent, des organismes internationaux de gouvernance indépendants doivent être établis afin d’évaluer et de vérifier la sécurité des modèles d’IA de pointe.</li>
     </ul>
     <p class="sign-cta"><a class="sign-btn" href="https://tally.so/r/Gez9Wj">Signer la lettre</a></p>
-  </div>
+  </details>
 
-  <div class="signatories" id="it" lang="it">
-    <h2>Italiano</h2>
+  <details class="signatories lang-version" id="it" lang="it">
+    <summary><h2>Italiano</h2></summary>
     <p class="muted">La versione italiana seguirà a breve.</p>
-  </div>
+  </details>
 
   <div class="signatories">
     <h2>Signatories:</h2>
@@ -129,5 +135,13 @@
     The opening sentence is adapted from the <a href="https://aistatement.com/work/statement-on-ai-extinction-risk">Statement on AI Extinction Risk</a> (Center for AI Safety, 2023).
   </p>
 </div>
+<script>
+  function openLang() {
+    var el = location.hash && document.getElementById(location.hash.slice(1));
+    if (el && el.tagName === 'DETAILS') { el.open = true; el.scrollIntoView(); }
+  }
+  window.addEventListener('hashchange', openLang);
+  openLang();
+</script>
 </body>
 </html>
