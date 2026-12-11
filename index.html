@@ -48,6 +48,9 @@
   li { margin-bottom: .5rem; }
   .signatories { margin-top: 2rem; border-top: 1px solid #dee2e6; padding-top: 1.5rem; }
   h2 { font-size: 1.25rem; font-weight: bold; margin: 0 0 1rem; }
+  details.lang-version { margin-top: 0; padding: .5rem 0; }
+  details.lang-version[open] { padding-top: 1rem; }
+  details.lang-version + .signatories:not(.lang-version) { margin-top: 1rem; }
   details.lang-version > summary { cursor: pointer; list-style: none; }
   details.lang-version > summary::-webkit-details-marker { display: none; }
   details.lang-version > summary h2 { display: inline; margin: 0; }
