@@ -126,7 +126,7 @@ function sendPreviewToMe() {
   var cols = columns_(sheet);
   var r = sheet.getRange(2, 1, 1, sheet.getLastColumn()).getValues()[0];
   var p = signer_(r, cols);
-  p.email = Session.getEffectiveUser().getEmail();
+  p.email = SpreadsheetApp.getActiveSpreadsheet().getOwner().getEmail();
   sendMail_(p, String(r[cols.id]).trim());
 }
 
