@@ -64,11 +64,15 @@
   .sign-cta { text-align: center; margin: 2rem 0; }
   .sign-btn { display: inline-block; background: #212529; color: #fff; text-decoration: none; font-size: 1.25rem; padding: .75rem 2rem; border-radius: .375rem; }
   .sign-btn:hover { background: #000; color: #fff; }
+  .flash { background: #d1e7dd; border: 1px solid #a3cfbb; color: #0a3622; border-radius: .375rem; padding: .75rem 1rem; margin: 0 0 1.5rem; text-align: center; }
+  .flash.error { background: #f8d7da; border-color: #f1aeb5; color: #58151c; }
+  .flash[hidden] { display: none; }
   .draft-notice { background: #fff3cd; border: 1px solid #ffe69c; color: #664d03; border-radius: .375rem; padding: .75rem 1rem; margin: 0 0 1.5rem; text-align: center; }
 </style>
 </head>
 <body>
 <div class="letter-container">
+  <p class="flash" id="flash" role="status" hidden></p>
   <p class="draft-notice"><strong>Not yet published.</strong> We are currently collecting signatures before the letter goes public. We will inform all signatories about the publication, which will most likely be before Christmas.</p>
   <h1>An Open Letter<br> from Swiss Academia on&nbsp;AI&nbsp;Risk</h1>
   <p class="center lead">December 2026</p>
@@ -160,7 +164,77 @@
     The opening sentence is adapted from the <a href="https://aistatement.com/work/statement-on-ai-extinction-risk">Statement on AI Extinction Risk</a> (Center for AI Safety, 2023).
   </p>
 </div>
+<script async src="https://tally.so/widgets/embed.js"></script>
 <script>
+  // Signing flow: Tally opens as a pop-up over this page; after submitting,
+  // the signer stays here. The confirmation email (sent by the Apps Script in
+  // signing/Code.gs) links back to this page with ?confirm=…&t=…, which we
+  // forward to the script to mark the signature as confirmed.
+  var TALLY_FORM_ID = 'Gez9Wj';
+  var CONFIRM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbywP9SunYbuxnbt1UvhGhysb7luI6uRmd6BRUAhp_BRfRmpXD6plgRhY1OIMbUkYikC/exec'; // Apps Script web app (signing/Code.gs)
+
+  var MSG = {
+    en: { thanks: 'Thank you for signing! We have sent you an email. Please confirm your signature with the link in it (check your spam folder if it does not arrive within a few minutes).',
+          thanksReply: 'Thank you for signing! We have sent you an email. Please reply to it to confirm your signature.',
+          confirming: 'Confirming your signature …',
+          confirmed: 'Thank you, your signature is confirmed. We will let you know when the letter is published.',
+          failed: 'Sorry, this confirmation link could not be verified. Please contact us so we can confirm your signature manually.' },
+    de: { thanks: 'Vielen Dank für Ihre Unterschrift! Wir haben Ihnen eine E-Mail geschickt. Bitte bestätigen Sie Ihre Unterschrift über den Link darin (falls sie nicht innert weniger Minuten ankommt, sehen Sie bitte im Spam-Ordner nach).',
+          thanksReply: 'Vielen Dank für Ihre Unterschrift! Wir haben Ihnen eine E-Mail geschickt. Bitte antworten Sie darauf, um Ihre Unterschrift zu bestätigen.',
+          confirming: 'Ihre Unterschrift wird bestätigt …',
+          confirmed: 'Vielen Dank, Ihre Unterschrift ist bestätigt. Wir informieren Sie, sobald der Brief veröffentlicht wird.',
+          failed: 'Dieser Bestätigungslink konnte leider nicht überprüft werden. Bitte kontaktieren Sie uns, damit wir Ihre Unterschrift manuell bestätigen können.' },
+    fr: { thanks: 'Merci pour votre signature ! Nous vous avons envoyé un e-mail. Veuillez confirmer votre signature via le lien qu’il contient (si vous ne le recevez pas d’ici quelques minutes, vérifiez vos spams).',
+          thanksReply: 'Merci pour votre signature ! Nous vous avons envoyé un e-mail. Veuillez y répondre pour confirmer votre signature.',
+          confirming: 'Confirmation de votre signature …',
+          confirmed: 'Merci, votre signature est confirmée. Nous vous informerons de la publication de la lettre.',
+          failed: 'Désolés, ce lien de confirmation n’a pas pu être vérifié. Veuillez nous contacter afin que nous confirmions votre signature manuellement.' },
+    it: { thanks: 'Grazie per la sua firma! Le abbiamo inviato un’e-mail. La preghiamo di confermare la firma tramite il link contenuto (se non arriva entro pochi minuti, controlli la cartella spam).',
+          thanksReply: 'Grazie per la sua firma! Le abbiamo inviato un’e-mail. La preghiamo di rispondere per confermare la firma.',
+          confirming: 'Conferma della firma in corso …',
+          confirmed: 'Grazie, la sua firma è confermata. La informeremo quando la lettera sarà pubblicata.',
+          failed: 'Purtroppo non è stato possibile verificare questo link di conferma. La preghiamo di contattarci per confermare la firma manualmente.' }
+  };
+  function flash(text, isError) {
+    var el = document.getElementById('flash');
+    el.textContent = text;
+    el.className = 'flash' + (isError ? ' error' : '');
+    el.hidden = false;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  function msgs(lang) { return MSG[lang] || MSG.en; }
+
+  document.querySelectorAll('.sign-btn').forEach(function (btn) {
+    btn.addEventListener('click', function (ev) {
+      if (!window.Tally) return; // widget not loaded: fall back to the plain link
+      ev.preventDefault();
+      var lang = (btn.closest('[lang]') || document.documentElement).getAttribute('lang') || 'en';
+      Tally.openPopup(TALLY_FORM_ID, {
+        layout: 'modal',
+        width: 700,
+        autoClose: 2500,
+        hiddenFields: { lang: lang },
+        onSubmit: function () {
+          var m = msgs(lang);
+          flash(CONFIRM_ENDPOINT ? m.thanks : m.thanksReply);
+        }
+      });
+    });
+  });
+
+  (function handleConfirmLink() {
+    var q = new URLSearchParams(location.search);
+    var id = q.get('confirm'), t = q.get('t');
+    if (!id || !t || !CONFIRM_ENDPOINT) return;
+    var m = msgs((location.hash || '#en').slice(1));
+    history.replaceState(null, '', location.pathname + location.hash);
+    flash(m.confirming);
+    fetch(CONFIRM_ENDPOINT + '?id=' + encodeURIComponent(id) + '&t=' + encodeURIComponent(t))
+      .then(function (r) { return r.json(); })
+      .then(function (res) { res && res.ok ? flash(m.confirmed) : flash(m.failed, true); })
+      .catch(function () { flash(m.failed, true); });
+  })();
+
   function openLang() {
     var el = location.hash && document.getElementById(location.hash.slice(1));
     if (el && el.tagName === 'DETAILS') { el.open = true; el.scrollIntoView(); }
