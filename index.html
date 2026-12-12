@@ -178,21 +178,25 @@
           thanksReply: 'Thank you for signing! We have sent you an email. Please reply to it to confirm your signature.',
           confirming: 'Confirming your signature …',
           confirmed: 'Thank you, your signature is confirmed. We will let you know when the letter is published.',
+          replaced: 'This confirmation link belongs to an earlier submission that you have since replaced. Please use the link in the most recent email we sent you.',
           failed: 'Sorry, this confirmation link could not be verified. Please contact us so we can confirm your signature manually.' },
     de: { thanks: 'Vielen Dank für Ihre Unterschrift! Wir haben Ihnen eine E-Mail geschickt. Bitte bestätigen Sie Ihre Unterschrift über den Link darin (falls sie nicht innert weniger Minuten ankommt, sehen Sie bitte im Spam-Ordner nach).',
           thanksReply: 'Vielen Dank für Ihre Unterschrift! Wir haben Ihnen eine E-Mail geschickt. Bitte antworten Sie darauf, um Ihre Unterschrift zu bestätigen.',
           confirming: 'Ihre Unterschrift wird bestätigt …',
           confirmed: 'Vielen Dank, Ihre Unterschrift ist bestätigt. Wir informieren Sie, sobald der Brief veröffentlicht wird.',
+          replaced: 'Dieser Bestätigungslink gehört zu einer früheren Eingabe, die Sie inzwischen ersetzt haben. Bitte verwenden Sie den Link aus der neuesten E-Mail.',
           failed: 'Dieser Bestätigungslink konnte leider nicht überprüft werden. Bitte kontaktieren Sie uns, damit wir Ihre Unterschrift manuell bestätigen können.' },
     fr: { thanks: 'Merci pour votre signature ! Nous vous avons envoyé un e-mail. Veuillez confirmer votre signature via le lien qu’il contient (si vous ne le recevez pas d’ici quelques minutes, vérifiez vos spams).',
           thanksReply: 'Merci pour votre signature ! Nous vous avons envoyé un e-mail. Veuillez y répondre pour confirmer votre signature.',
           confirming: 'Confirmation de votre signature …',
           confirmed: 'Merci, votre signature est confirmée. Nous vous informerons de la publication de la lettre.',
+          replaced: 'Ce lien de confirmation correspond à un envoi antérieur que vous avez remplacé depuis. Veuillez utiliser le lien du dernier e-mail que nous vous avons envoyé.',
           failed: 'Désolés, ce lien de confirmation n’a pas pu être vérifié. Veuillez nous contacter afin que nous confirmions votre signature manuellement.' },
     it: { thanks: 'Grazie per la sua firma! Le abbiamo inviato un’e-mail. La preghiamo di confermare la firma tramite il link contenuto (se non arriva entro pochi minuti, controlli la cartella spam).',
           thanksReply: 'Grazie per la sua firma! Le abbiamo inviato un’e-mail. La preghiamo di rispondere per confermare la firma.',
           confirming: 'Conferma della firma in corso …',
           confirmed: 'Grazie, la sua firma è confermata. La informeremo quando la lettera sarà pubblicata.',
+          replaced: 'Questo link di conferma appartiene a un invio precedente che ha nel frattempo sostituito. La preghiamo di usare il link dell’e-mail più recente.',
           failed: 'Purtroppo non è stato possibile verificare questo link di conferma. La preghiamo di contattarci per confermare la firma manualmente.' }
   };
   function flash(text, isError) {
@@ -231,7 +235,7 @@
     flash(m.confirming);
     fetch(CONFIRM_ENDPOINT + '?id=' + encodeURIComponent(id) + '&t=' + encodeURIComponent(t))
       .then(function (r) { return r.json(); })
-      .then(function (res) { res && res.ok ? flash(m.confirmed) : flash(m.failed, true); })
+      .then(function (res) { if (res && res.ok) flash(m.confirmed); else flash(res && res.reason === 'replaced' ? m.replaced : m.failed, true); })
       .catch(function () { flash(m.failed, true); });
   })();
 

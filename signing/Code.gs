@@ -10,6 +10,10 @@
  *  - doGet(): web app called by the letter page when that link is opened.
  *    Checks the HMAC, stamps "Confirmed at" in the sheet and answers with JSON.
  *
+ * Resubmitting with the same email address replaces the earlier submission: the older
+ * row gets the newer Submission ID in "Replaced by", and its confirmation link stops
+ * working. A signature counts if "Confirmed at" is filled and "Replaced by" is empty.
+ *
  * Setup: see signing/README.md.
  */
 
@@ -19,6 +23,7 @@ var REPLY_TO = ''; // optional, e.g. a contact address of the organisers
 
 var COL_SENT = 'Confirmation email sent';
 var COL_CONFIRMED = 'Confirmed at';
+var COL_REPLACED = 'Replaced by';
 
 // ---------------------------------------------------------------- one-off setup
 
@@ -28,6 +33,7 @@ function setup() {
   var sheet = sheet_();
   ensureColumn_(sheet, COL_SENT);
   ensureColumn_(sheet, COL_CONFIRMED);
+  ensureColumn_(sheet, COL_REPLACED);
   ScriptApp.getProjectTriggers().forEach(function (t) {
     if (t.getHandlerFunction() === 'sendPendingConfirmations') ScriptApp.deleteTrigger(t);
   });
@@ -41,18 +47,41 @@ function sendPendingConfirmations() {
   if (!lock.tryLock(5000)) return;
   try {
     var sheet = sheet_();
+    ensureColumn_(sheet, COL_REPLACED);
     var cols = columns_(sheet);
     var lastRow = sheet.getLastRow();
     if (lastRow < 2) return;
     var rows = sheet.getRange(2, 1, lastRow - 1, sheet.getLastColumn()).getValues();
+    function idOf(r) { return String(r[cols.id] || '').trim(); }
+    function emailOf(r) { return String(r[cols.email] || '').trim().toLowerCase(); }
+    // Newest row per email address (rows are in submission order).
+    var newest = {};
+    rows.forEach(function (r, i) { if (idOf(r) && emailOf(r)) newest[emailOf(r)] = i; });
+    function setCell(i, col, v) { sheet.getRange(i + 2, col + 1).setValue(v); rows[i][col] = v; }
+
     for (var i = 0; i < rows.length; i++) {
       var r = rows[i];
-      var id = String(r[cols.id] || '').trim();
-      var email = String(r[cols.email] || '').trim();
+      var id = idOf(r), email = emailOf(r);
       if (!id || !email || r[cols.sent]) continue;
+      var latest = newest[email];
+      if (latest > i) {
+        // Already superseded by a newer submission that has not been processed yet: no email.
+        setCell(i, cols.replaced, idOf(rows[latest]));
+        setCell(i, cols.sent, 'not sent (replaced)');
+        continue;
+      }
       if (MailApp.getRemainingDailyQuota() < 1) break; // continue tomorrow
-      sendMail_(signer_(r, cols), id);
-      sheet.getRange(i + 2, cols.sent + 1).setValue(new Date());
+      var earlier = false;
+      for (var j = 0; j < i; j++) {
+        if (emailOf(rows[j]) === email && idOf(rows[j]) !== id) {
+          earlier = true;
+          if (!String(rows[j][cols.replaced] || '').trim()) setCell(j, cols.replaced, id);
+        }
+      }
+      var p = signer_(r, cols);
+      p.replacesEarlier = earlier;
+      sendMail_(p, id);
+      setCell(i, cols.sent, new Date());
       SpreadsheetApp.flush();
     }
   } finally {
@@ -101,13 +130,16 @@ function sendMail_(p, id) {
       return '<tr><td style="padding:4px 16px 4px 0;color:#6c757d;vertical-align:top;white-space:nowrap">' + esc_(x[0]) +
         '</td><td style="padding:4px 0;vertical-align:top">' + esc_(x[1]).replace(/\n/g, '<br>') + '</td></tr>';
     }).join('') + '</table>';
-  var body = greeting + '\n\n' + t.intro + '\n\n' + t.summaryIntro + '\n\n' + bodySummary + '\n\n' +
-    t.wrong + '\n\n' + link + '\n\n' + t.ignore + '\n\n' + t.bye;
+  var intro = t.intro + (p.replacesEarlier ? ' ' + t.replaces : '');
+  var wrongText = t.wrong.replace('{url}', SITE_URL);
+  var wrongHtml = esc_(t.wrong).replace('{url}', '<a href="' + SITE_URL + '" style="color:#6c757d">' + SITE_URL + '</a>');
+  var body = greeting + '\n\n' + intro + '\n\n' + t.summaryIntro + '\n\n' + bodySummary + '\n\n' +
+    wrongText + '\n\n' + link + '\n\n' + t.ignore + '\n\n' + t.bye;
   var html =
     '<div style="font-family:Georgia,\'Times New Roman\',serif;font-size:16px;line-height:1.5;color:#212529;max-width:560px">' +
-    '<p>' + esc_(greeting) + '</p><p>' + esc_(t.intro) + '</p>' +
+    '<p>' + esc_(greeting) + '</p><p>' + esc_(intro) + '</p>' +
     '<p style="margin-bottom:0">' + esc_(t.summaryIntro) + '</p>' + htmlSummary +
-    '<p style="font-size:14px;color:#6c757d">' + esc_(t.wrong) + '</p>' +
+    '<p style="font-size:14px;color:#6c757d">' + wrongHtml + '</p>' +
     '<p style="margin:28px 0"><a href="' + link + '" style="background:#212529;color:#fff;text-decoration:none;padding:12px 28px;border-radius:6px;display:inline-block">' +
     esc_(t.button) + '</a></p>' +
     '<p style="font-size:13px;color:#6c757d">' + esc_(t.fallback) + '<br><a href="' + link + '" style="color:#6c757d;word-break:break-all">' + link + '</a></p>' +
@@ -135,7 +167,7 @@ function sendPreviewToMe() {
 function doGet(e) {
   var id = String((e.parameter && e.parameter.id) || '');
   var t = String((e.parameter && e.parameter.t) || '');
-  var ok = false;
+  var ok = false, reason = 'invalid';
   if (id && t && t === token_(id)) {
     var lock = LockService.getScriptLock();
     lock.waitLock(10000);
@@ -145,9 +177,13 @@ function doGet(e) {
       var ids = sheet.getRange(2, cols.id + 1, Math.max(sheet.getLastRow() - 1, 1), 1).getValues();
       for (var i = 0; i < ids.length; i++) {
         if (String(ids[i][0]).trim() === id) {
-          var cell = sheet.getRange(i + 2, cols.confirmed + 1);
-          if (!cell.getValue()) cell.setValue(new Date());
-          ok = true;
+          if (cols.replaced >= 0 && String(sheet.getRange(i + 2, cols.replaced + 1).getValue()).trim()) {
+            reason = 'replaced'; // an outdated link: a newer submission exists
+          } else {
+            var cell = sheet.getRange(i + 2, cols.confirmed + 1);
+            if (!cell.getValue()) cell.setValue(new Date());
+            ok = true;
+          }
           break;
         }
       }
@@ -155,7 +191,7 @@ function doGet(e) {
       lock.releaseLock();
     }
   }
-  return ContentService.createTextOutput(JSON.stringify({ ok: ok }))
+  return ContentService.createTextOutput(JSON.stringify(ok ? { ok: true } : { ok: false, reason: reason }))
     .setMimeType(ContentService.MimeType.JSON);
 }
 
@@ -188,7 +224,8 @@ function columns_(sheet) {
     email: find(/e-?mail/i),
     lang: find(/^lang$/i),
     sent: header.indexOf(COL_SENT),
-    confirmed: header.indexOf(COL_CONFIRMED)
+    confirmed: header.indexOf(COL_CONFIRMED),
+    replaced: header.indexOf(COL_REPLACED)
   };
   ['id', 'email', 'sent', 'confirmed'].forEach(function (k) {
     if (cols[k] < 0) throw new Error('Column for "' + k + '" not found in the sheet header. Did you run setup()?');
@@ -232,7 +269,8 @@ var TEXT = {
     listingNo: 'No, not listed publicly',
     mediaYes: 'Yes, journalists may contact me',
     mediaNo: 'No',
-    wrong: 'If anything here is wrong, please do not confirm. Reply to this email instead and we will correct it.',
+    wrong: 'If anything here is wrong, please do not confirm. Instead, sign again with the corrected details on the letter page ({url}): your newest submission replaces this one. You can also simply reply to this email.',
+    replaces: 'These details replace your earlier submission.',
     button: 'Confirm my signature',
     fallback: 'If the button does not work, open this link:',
     ignore: 'If you did not sign the letter, you can ignore this email.',
@@ -252,7 +290,8 @@ var TEXT = {
     listingNo: 'Nein, nicht öffentlich genannt',
     mediaYes: 'Ja, Journalist:innen dürfen mich kontaktieren',
     mediaNo: 'Nein',
-    wrong: 'Falls etwas nicht stimmt, bestätigen Sie bitte nicht, sondern antworten Sie auf diese E-Mail. Wir korrigieren es dann.',
+    wrong: 'Falls etwas nicht stimmt, bestätigen Sie bitte nicht, sondern unterzeichnen Sie auf der Seite des Briefs ({url}) erneut mit den korrigierten Angaben: Ihre neueste Eingabe ersetzt diese. Sie können auch einfach auf diese E-Mail antworten.',
+    replaces: 'Diese Angaben ersetzen Ihre frühere Eingabe.',
     button: 'Unterschrift bestätigen',
     fallback: 'Falls die Schaltfläche nicht funktioniert, öffnen Sie diesen Link:',
     ignore: 'Falls Sie den Brief nicht unterzeichnet haben, können Sie diese E-Mail ignorieren.',
@@ -272,7 +311,8 @@ var TEXT = {
     listingNo: 'Non, pas de mention publique',
     mediaYes: 'Oui, les journalistes peuvent me contacter',
     mediaNo: 'Non',
-    wrong: 'Si quelque chose est incorrect, veuillez ne pas confirmer et répondre plutôt à cet e-mail ; nous le corrigerons.',
+    wrong: 'Si quelque chose est incorrect, veuillez ne pas confirmer, mais signer à nouveau avec les informations corrigées sur la page de la lettre ({url}) : votre envoi le plus récent remplace celui-ci. Vous pouvez aussi simplement répondre à cet e-mail.',
+    replaces: 'Ces informations remplacent votre envoi précédent.',
     button: 'Confirmer ma signature',
     fallback: 'Si le bouton ne fonctionne pas, ouvrez ce lien :',
     ignore: 'Si vous n’avez pas signé la lettre, vous pouvez ignorer cet e-mail.',
@@ -292,7 +332,8 @@ var TEXT = {
     listingNo: 'No, nessuna menzione pubblica',
     mediaYes: 'Sì, i giornalisti possono contattarmi',
     mediaNo: 'No',
-    wrong: 'Se qualcosa non è corretto, non confermi, ma risponda a questa e-mail: provvederemo a correggere.',
+    wrong: 'Se qualcosa non è corretto, non confermi, ma firmi di nuovo con i dati corretti sulla pagina della lettera ({url}): l’invio più recente sostituisce questo. Può anche semplicemente rispondere a questa e-mail.',
+    replaces: 'Questi dati sostituiscono il suo invio precedente.',
     button: 'Conferma la firma',
     fallback: 'Se il pulsante non funziona, apra questo link:',
     ignore: 'Se non ha firmato la lettera, può ignorare questa e-mail.',

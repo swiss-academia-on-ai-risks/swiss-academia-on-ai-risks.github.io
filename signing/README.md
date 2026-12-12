@@ -10,6 +10,10 @@ The site stays a static GitHub Pages site. The signing flow:
 4. Opening the link lands on the letter page, which calls the Apps Script web app. The script checks the
    token and fills in "Confirmed at" in the sheet. The page shows "your signature is confirmed".
 
+Signing again with the same email address replaces the earlier submission: the older row gets the newer
+Submission ID in "Replaced by", its link stops working, and only the newest submission is emailed. A signature
+counts when **"Confirmed at" is filled and "Replaced by" is empty**.
+
 Confirmation runs through page JavaScript and not a plain GET to the script, so email security scanners
 (e.g. Microsoft Safe Links) that only fetch links do not confirm signatures by accident.
 
