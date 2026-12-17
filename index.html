@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<link rel="canonical" href="https://airisk.ch/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An Open Letter from Swiss Academia on AI Risk</title>
+<meta name="description" content="Mitigating the catastrophic risks for humanity from frontier AI should be a global priority alongside other societal-scale risks such as pandemics and nuclear war. Swiss academia calls for a global agreement at the 2027 AI Summit in Geneva.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://airisk.ch/">
+<meta property="og:title" content="An Open Letter from Swiss Academia on AI Risk">
+<meta property="og:description" content="Mitigating the catastrophic risks for humanity from frontier AI should be a global priority alongside other societal-scale risks such as pandemics and nuclear war.">
+<meta property="og:image" content="https://airisk.ch/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 2rem 0;
+    background: #fff;
+    color: #212529;
+    font-family: "Times New Roman", Times, serif;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+  .letter-container { max-width: 800px; margin: 0 auto; padding: 2rem 1rem; }
+  @media (min-width: 576px) { .letter-container { padding: 2rem; } }
+  a { color: #0d6efd; }
+  a:hover { color: #0a58ca; }
+  h1 { font-size: 2rem; font-weight: 500; line-height: 1.2; text-align: center; margin: 0 0 1.5rem; }
+  .center { text-align: center; }
+  .lead { font-size: 1.25rem; font-weight: 300; }
+  p { margin: 0 0 1rem; }
+  blockquote {
+    margin: 2rem 0;
+    padding: 1.75rem 2rem;
+    background: #f1f3f5;
+    border-left: 5px solid #212529;
+    border-radius: 0 .5rem .5rem 0;
+    font-size: 1.5rem;
+    font-weight: 500;
+    font-style: normal;
+    line-height: 1.4;
+    text-align: center;
+  }
+  ul { margin: 0 0 1rem; padding-left: 2rem; }
+  li { margin-bottom: .5rem; }
+  .signatories { margin-top: 2rem; border-top: 1px solid #dee2e6; padding-top: 1.5rem; }
+  h2 { font-size: 1.25rem; font-weight: bold; margin: 0 0 1rem; }
+  details.lang-version { margin-top: 0; padding: .5rem 0; }
+  details.lang-version[open] { padding-top: 1rem; }
+  details.lang-version + .signatories:not(.lang-version) { margin-top: 0; padding-top: 1.67rem; }
+  details.lang-version > summary { cursor: pointer; list-style: none; }
+  details.lang-version > summary::-webkit-details-marker { display: none; }
+  details.lang-version > summary h2 { display: inline; margin: 0; }
+  details.lang-version > summary::after { content: " ▸"; color: #6c757d; }
+  details.lang-version[open] > summary::after { content: " ▾"; }
+  details.lang-version[open] > summary { margin-bottom: 1rem; }
+  h3 { font-size: 1rem; font-weight: bold; margin: 1.25rem 0 .25rem; }
+  .list-unstyled { list-style: none; padding-left: 0; }
+  .media-list li { margin-bottom: .1rem; }
+  .muted { color: #6c757d; }
+  .sign-cta { text-align: center; margin: 2rem 0; }
+  .sign-btn { display: inline-block; background: #212529; color: #fff; text-decoration: none; font-size: 1.25rem; padding: .75rem 2rem; border-radius: .375rem; }
+  .sign-btn:hover { background: #000; color: #fff; }
+  .flash { background: #d1e7dd; border: 1px solid #a3cfbb; color: #0a3622; border-radius: .375rem; padding: .75rem 1rem; margin: 0 0 1.5rem; text-align: center; }
+  .flash.error { background: #f8d7da; border-color: #f1aeb5; color: #58151c; }
+  .flash[hidden] { display: none; }
+  .link-btn { background: none; border: 0; padding: 0; font: inherit; color: #0d6efd; text-decoration: underline; cursor: pointer; }
+  .link-btn:hover { color: #0a58ca; }
+  .flash-share { display: block; margin-top: .5rem; }
+  .flash-later { display: block; margin-top: .25rem; font-size: .875em; }
+  .flash-email { display: block; margin-top: .5rem; }
+  .flash .link-btn.flash-copy { font-weight: normal; font-size: .875em; }
+  .flash-lang { display: block; margin-top: .25rem; font-size: .875em; }
+  .flash .flash-lang .link-btn { font-weight: normal; }
+  .flash .flash-lang .link-btn[aria-pressed="true"] { font-weight: bold; text-decoration: none; cursor: default; }
+  .flash-text { display: block; width: 100%; margin-top: .5rem; font: .875rem/1.4 system-ui, sans-serif; }
+  .flash .link-btn { color: inherit; font-weight: bold; }
+  .demo-notice { background: #cfe2ff; border: 1px solid #9ec5fe; color: #052c65; border-radius: .375rem; padding: .75rem 1rem; margin: 0 0 1.5rem; text-align: center; }
+  .demo-notice a { color: inherit; }
+  #qr-dialog { border: 0; padding: 0; margin: 0; width: 100%; height: 100%; max-width: none; max-height: none; background: #fff; color: #212529; }
+  #qr-dialog::backdrop { background: #fff; }
+  #qr-dialog:focus { outline: none; }
+  #qr-dialog .qr-inner { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 1.5rem; text-align: center; cursor: pointer; }
+  #qr-dialog svg { width: min(85vw, 65vh, 480px); height: auto; display: block; shape-rendering: crispEdges; }
+  #qr-dialog .qr-head { font-size: 1.5rem; margin: 1.25rem 0 .25rem; }
+  #qr-dialog .qr-url { margin: 0; color: #6c757d; word-break: break-all; }
+  #qr-dialog .qr-close { position: absolute; top: .75rem; right: 1rem; background: none; border: 0; font-size: 2.25rem; line-height: 1; color: #6c757d; cursor: pointer; }
+  .moved-notice { background: #cfe2ff; border: 1px solid #9ec5fe; color: #052c65; border-radius: .375rem; padding: .75rem 1rem; margin: 0 0 1rem; text-align: center; font-size: 1.05rem; }
+  .draft-notice { background: #fff3cd; border: 1px solid #ffe69c; color: #664d03; border-radius: .375rem; padding: .75rem 1rem; margin: 0 0 1.5rem; text-align: center; }
+</style>
+</head>
+<body>
+<div class="letter-container">
+  <p class="flash" id="flash" role="status" hidden></p>
+  <p class="moved-notice"><strong>This website has moved to <a href="https://airisk.ch/">airisk.ch</a>.</strong> Please use and share the new address.</p>
+  <p class="draft-notice"><strong>Not yet published.</strong> We are currently collecting signatures before the letter goes public. We will inform all signatories about the publication, which will be at the beginning of the new year.</p>
+  <h1>An Open Letter<br> from Swiss Academia on&nbsp;AI&nbsp;Risk</h1>
+  <p class="center lead">December 2026</p>
+  <p class="center">
+    <a href="#media-contacts">Are you a journalist? Click here for a list of media contacts.</a><br>
+    <a href="statement.pdf" download="Open-Letter-on-AI-Risk.pdf">Download as PDF</a><span id="qr-link" hidden> · <button type="button" class="link-btn" id="show-qr">Show QR code</button></span>
+  </p>
+  <p class="center">English · <a href="#de" hreflang="de">Deutsch</a> · <a href="#fr" hreflang="fr">Français</a> · <a href="#it" hreflang="it">Italiano</a></p>
+
+  <blockquote>“Mitigating the catastrophic risks for humanity from frontier AI should be a global priority alongside other societal-scale risks such&nbsp;as pandemics and nuclear war.”</blockquote>
+  <p>The most capable AI models carry extreme risks. They can be used to develop advanced biological or cyber weapons, to deploy autonomous military systems, and may evade human control. Their development also risks causing far-reaching social and economic disruption.</p>
+  <p>Such dangers warrant extreme caution. Instead, the last few months have seen dramatic acceleration in the capabilities of AI models to conduct research and development, outpacing advancements in technical safety methods. Competitive pressures between companies and nations might soon lead to scenarios in which all parties are incentivized to rush ahead despite insufficient safety measures. We believe these challenges cannot be addressed through technical research alone, and instead require international cooperation among all relevant stakeholders.</p>
+  <p>Switzerland is known for its long history of neutrality and global scientific collaboration. With the 2027 AI Summit in Geneva, it has a unique opportunity to lead. We, the undersigned members of the Swiss academic community, call on the Swiss Federal Council to publicly advocate for a global agreement for frontier AI built on the following priorities:</p>
+  <ul>
+  <li><strong>Red lines.</strong> The most dangerous capabilities must be prohibited in AI systems, such as autonomous self-improvement or the ability to develop weapons of mass destruction.</li>
+  <li><strong>Binding safety standards.</strong> International safety standards must be binding, enforceable, and verifiable, so that commitments lead to actual compliance.</li>
+  <li><strong>External evaluation and verification.</strong> To verify compliance, independent international governance bodies must be established to evaluate the safety of frontier AI models.</li>
+  </ul>
+
+  <p class="sign-cta"><a class="sign-btn" href="https://tally.so/r/Gez9Wj">Sign the letter</a></p>
+
+  <details class="signatories lang-version" id="de" lang="de">
+    <summary><h2>Deutsch</h2></summary>
+    <h3>Offener Brief aus der Schweizer Wissenschaft zu den Risiken von KI</h3>
+    <p class="muted">Dezember 2026</p>
+    <blockquote>«Die katastrophalen Risiken fortgeschrittener KI für die Menschheit einzudämmen, muss weltweit ebenso Priorität haben wie der Schutz vor anderen globalen Bedrohungen wie Pandemien und Atomkrieg.»</blockquote>
+    <p>Die fortschrittlichsten KI-Systeme sind mit extremen Gefahren verbunden. Sie können zur Entwicklung biologischer Waffen und Cyberwaffen sowie für autonome Waffensysteme eingesetzt werden. Mit wachsenden Fähigkeiten steigt zudem das Risiko, dass solche Systeme Ziele verfolgen, die niemand beabsichtigt hat, und sich dann nicht mehr korrigieren oder abschalten lassen. Auch drohen tiefgreifende gesellschaftliche und wirtschaftliche Verwerfungen.</p>
+    <p>Solche Gefahren erfordern grösste Vorsicht. Doch in den letzten Monaten sind die Fähigkeiten von KI-Modellen in Forschung und Entwicklung dramatisch gewachsen, und zwar weit schneller als die Methoden, sie sicher zu machen. Der Wettbewerbsdruck zwischen Unternehmen und Staaten könnte bald einen Wettlauf auslösen, in dem alle Beteiligten trotz unzureichender Sicherheitsmassnahmen immer schneller voranschreiten. Technische Forschung allein wird diese Probleme nicht lösen. Nötig ist die internationale Zusammenarbeit aller relevanten Akteure.</p>
+    <p>Die Schweiz steht seit Langem für Neutralität und für internationale Zusammenarbeit in der Wissenschaft. Der KI-Gipfel 2027 in Genf gibt ihr die Chance, hier voranzugehen. Wir, die Unterzeichnenden aus der Schweizer Wissenschaft, rufen den Bundesrat dazu auf, öffentlich für ein globales Abkommen über fortgeschrittene KI einzutreten, das folgende Punkte umfasst:</p>
+    <ul>
+    <li><strong>Rote Linien.</strong> Die gefährlichsten Fähigkeiten müssen für KI-Systeme verboten werden, etwa die Fähigkeit, sich eigenständig zu verbessern oder Massenvernichtungswaffen zu entwickeln.</li>
+    <li><strong>Verbindliche Sicherheitsstandards.</strong> Internationale Sicherheitsstandards müssen verbindlich, durchsetzbar und überprüfbar sein, damit Zusagen auch tatsächlich eingehalten werden.</li>
+    <li><strong>Unabhängige Prüfung.</strong> Um die Einhaltung zu überprüfen, müssen unabhängige internationale Gremien geschaffen werden, die die Sicherheit fortgeschrittener KI-Modelle bewerten.</li>
+    </ul>
+    <p class="sign-cta"><a class="sign-btn" href="https://tally.so/r/Gez9Wj">Brief unterzeichnen</a></p>
+  </details>
+
+  <details class="signatories lang-version" id="fr" lang="fr">
+    <summary><h2>Français</h2></summary>
+    <h3>Lettre ouverte sur les risques liés à l’IA du corps académique suisse</h3>
+    <p class="muted">Décembre 2026</p>
+    <blockquote>« Atténuer les risques catastrophiques pour l’humanité liés à l’IA de pointe devrait être une priorité mondiale, aux côtés d’autres risques à l’échelle de la société tels&nbsp;que les pandémies et la guerre nucléaire. »</blockquote>
+    <p>Les modèles d’IA les plus performants comportent des risques extrêmes. Ils peuvent être utilisés pour développer des armes biologiques ou des cyberarmes avancées, déployer des systèmes militaires autonomes, et pourraient échapper au contrôle humain. Leur développement risque également de provoquer de profonds bouleversements sociaux et économiques.</p>
+    <p>De tels dangers appellent une extrême prudence. Or, ces derniers mois ont été marqués par une accélération spectaculaire des capacités des modèles d’IA à mener des activités de recherche et développement, dépassant les progrès réalisés dans les méthodes techniques de sécurité. Les pressions concurrentielles entre entreprises et États pourraient bientôt conduire à des scénarios dans lesquels toutes les parties seraient incitées à précipiter leurs avancées malgré des mesures de sécurité insuffisantes. À nos yeux, ces défis ne peuvent être relevés par la seule recherche technique et exigent une coopération internationale entre toutes les parties prenantes concernées.</p>
+    <p>La Suisse est reconnue pour sa longue tradition de neutralité et de collaboration scientifique internationale. Avec le Sommet sur l’IA de 2027 à Genève, elle a une occasion unique de montrer la voie. Nous, membres soussignés du corps académique suisse, appelons le Conseil fédéral suisse à plaider publiquement en faveur d’un accord mondial sur l’IA de pointe reposant sur les priorités suivantes&nbsp;:</p>
+    <ul>
+    <li><strong>Lignes rouges.</strong> Les capacités les plus dangereuses doivent être interdites au sein des systèmes d’IA, telles que la capacité de s’améliorer de manière autonome ou celle de développer des armes de destruction massive.</li>
+    <li><strong>Normes de sécurité contraignantes.</strong> Les normes de sécurité internationales doivent être contraignantes, exécutoires et vérifiables, afin que les engagements se traduisent par un respect effectif.</li>
+    <li><strong>Évaluation et vérification externes.</strong> Pour vérifier le respect des engagements, des organismes internationaux de gouvernance indépendants doivent être établis afin d’évaluer la sécurité des modèles d’IA de pointe.</li>
+    </ul>
+    <p class="sign-cta"><a class="sign-btn" href="https://tally.so/r/Gez9Wj">Signer la lettre</a></p>
+  </details>
+
+  <details class="signatories lang-version" id="it" lang="it">
+    <summary><h2>Italiano</h2></summary>
+    <h3>Lettera aperta del mondo accademico svizzero sui rischi dell’IA</h3>
+    <p class="muted">Dicembre 2026</p>
+    <blockquote>« Mitigare i rischi catastrofici per l’umanità derivanti dall’IA di frontiera dovrebbe essere una priorità globale, al pari di altri rischi su scala sociale come le pandemie e la guerra nucleare. »</blockquote>
+    <p>I modelli di IA più avanzati comportano rischi estremi. Possono essere utilizzati per sviluppare armi biologiche o informatiche avanzate, per impiegare sistemi militari autonomi, e potrebbero sfuggire al controllo umano. Il loro sviluppo rischia inoltre di provocare profondi sconvolgimenti sociali ed economici.</p>
+    <p>Pericoli di questa portata richiedono la massima cautela. Eppure, negli ultimi mesi le capacità dei modelli di IA di svolgere attività di ricerca e sviluppo hanno registrato un’accelerazione drammatica, superando i progressi dei metodi tecnici di sicurezza. Le pressioni competitive tra aziende e Stati potrebbero presto portare a scenari in cui tutte le parti sono incentivate ad accelerare nonostante misure di sicurezza insufficienti. Riteniamo che queste sfide non possano essere affrontate con la sola ricerca tecnica, ma richiedano una cooperazione internazionale tra tutti gli attori rilevanti.</p>
+    <p>La Svizzera è nota per la sua lunga tradizione di neutralità e di collaborazione scientifica internazionale. Con il Vertice sull’IA del 2027 a Ginevra, ha un’occasione unica per assumere un ruolo guida. Noi sottoscritti, membri della comunità accademica svizzera, chiediamo al Consiglio federale svizzero di impegnarsi pubblicamente a favore di un accordo globale sull’IA di frontiera fondato sulle seguenti priorità:</p>
+    <ul>
+    <li><strong>Linee rosse.</strong> Le capacità più pericolose devono essere vietate nei sistemi di IA, come la capacità di migliorarsi autonomamente o di sviluppare armi di distruzione di massa.</li>
+    <li><strong>Standard di sicurezza vincolanti.</strong> Gli standard di sicurezza internazionali devono essere vincolanti, applicabili e verificabili, affinché gli impegni si traducano in un rispetto effettivo.</li>
+    <li><strong>Valutazione e verifica esterne.</strong> Per verificare il rispetto degli impegni, devono essere istituiti organismi internazionali di governance indipendenti incaricati di valutare la sicurezza dei modelli di IA di frontiera.</li>
+    </ul>
+    <p class="sign-cta"><a class="sign-btn" href="https://tally.so/r/Gez9Wj">Firma la lettera</a></p>
+  </details>
+
+  <div class="signatories">
+    <h2>Signatories:</h2>
+    <p class="muted">Will be updated from time to time. All endorsements are in a personal capacity. Affiliations are provided for identification only.</p>
+    <ul class="list-unstyled">
+      <!-- One per line, e.g.: <li>Prof. Dr. Firstname Lastname, ETH Zurich</li> -->
+      <li class="muted">Signatories will be listed here.</li>
+    </ul>
+  </div>
+
+  <div class="signatories" id="media-contacts">
+    <h2>Media Contacts:</h2>
+    <ul class="list-unstyled media-list">
+      <!-- e.g.: <li>Prof. Firstname Lastname, University of Zurich, <a href="mailto:name@example.ch">name@example.ch</a></li> -->
+      <li class="muted">Media contacts will be listed here.</li>
+    </ul>
+  </div>
+
+  <p class="muted" style="font-size:.9rem">
+    The opening sentence is adapted from the <a href="https://aistatement.com/work/statement-on-ai-extinction-risk">Statement on AI Extinction Risk</a> (Center for AI Safety, 2023).
+  </p>
+  <p id="organizers" class="muted" style="font-size:.75rem;margin-top:2rem">Initiated by Till Wenke (MSc Data Science student, ETH Zurich), Matias Castillo (MSc Quantum Engineering student, ETH Zurich) and Philipp Siegert (MSc Mathematics student, ETH Zurich).</p>
+</div>
+<dialog id="qr-dialog" tabindex="-1" aria-label="QR code linking to this letter">
+  <button type="button" class="qr-close" aria-label="Close">×</button>
+  <div class="qr-inner">
+    <svg viewBox="-4 -4 33 33" role="img" aria-label="QR code: airisk.ch"><path stroke="#000" d="M0 0.5h7m1 0h3m1 0h2m1 0h1m2 0h7m-25 1h1m5 0h1m1 0h1m1 0h1m1 0h2m4 0h1m5 0h1m-25 1h1m1 0h3m1 0h1m3 0h2m4 0h1m1 0h1m1 0h3m1 0h1m-25 1h1m1 0h3m1 0h1m1 0h3m1 0h1m1 0h1m3 0h1m1 0h3m1 0h1m-25 1h1m1 0h3m1 0h1m2 0h2m3 0h3m1 0h1m1 0h3m1 0h1m-25 1h1m5 0h1m2 0h1m3 0h1m4 0h1m5 0h1m-25 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-17 1h1m1 0h1m1 0h1m2 0h1m-16 1h1m1 0h2m1 0h3m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1m2 0h1m1 0h2m-25 1h2m1 0h1m5 0h2m1 0h3m1 0h1m2 0h1m3 0h1m-22 1h1m1 0h1m1 0h1m1 0h2m1 0h1m1 0h1m3 0h4m-14 1h2m1 0h1m1 0h1m2 0h1m1 0h1m1 0h1m1 0h2m-22 1h1m1 0h1m2 0h3m1 0h3m1 0h1m2 0h2m1 0h1m1 0h3m-24 1h1m1 0h2m3 0h5m1 0h2m2 0h3m3 0h1m-24 1h2m3 0h1m4 0h1m1 0h1m6 0h1m1 0h2m-24 1h1m6 0h2m2 0h1m2 0h1m4 0h2m3 0h1m-23 1h1m1 0h4m2 0h1m1 0h1m1 0h11m-17 1h2m4 0h1m1 0h1m3 0h1m1 0h1m1 0h1m-25 1h7m1 0h2m3 0h2m1 0h1m1 0h1m1 0h1m1 0h3m-25 1h1m5 0h1m1 0h4m1 0h4m3 0h1m-21 1h1m1 0h3m1 0h1m6 0h2m1 0h6m-22 1h1m1 0h3m1 0h1m1 0h2m6 0h3m1 0h5m-25 1h1m1 0h3m1 0h1m1 0h2m4 0h1m2 0h2m1 0h1m1 0h2m-24 1h1m5 0h1m2 0h7m2 0h1m1 0h1m1 0h1m-23 1h7m1 0h1m1 0h2m5 0h8"/></svg>
+    <p class="qr-head">Scan to read and sign the letter</p>
+    <p class="qr-url">airisk.ch</p>
+  </div>
+</dialog>
+<script async src="https://tally.so/widgets/embed.js"></script>
+<script>
+  // Signing flow: Tally opens as a pop-up over this page; after submitting,
+  // the signer stays here. The confirmation email (sent by the Apps Script in
+  // signing/Code.gs) links back to this page with ?confirm=…&t=…, which we
+  // forward to the script to mark the signature as confirmed.
+  var TALLY_FORM_ID = 'Gez9Wj';
+  var CONFIRM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbywP9SunYbuxnbt1UvhGhysb7luI6uRmd6BRUAhp_BRfRmpXD6plgRhY1OIMbUkYikC/exec'; // Apps Script web app (signing/Code.gs)
+
+  // Features that are built but not live yet (preview: demo/index.html).
+  //   qrCode:     "Show QR code" link at the top: a full-screen QR code for a colleague to scan.
+  //   askToShare: after confirming, ask the signer to mention the letter to colleagues (with the QR code).
+  //   writeEmail: with askToShare, an "Open email draft" button: opens the signer's email program
+  //               with the text in TEMPLATE below.
+  //   copyText:   with writeEmail, a small "copy the text" link next to it, for webmail users.
+  // true = live for everyone. With ?demo in the URL, the demo variant decides, for that visit only.
+  var FEATURES = { qrCode: true, askToShare: true, writeEmail: true, copyText: true };
+  var DEMO = new URLSearchParams(location.search).get('demo'); // null without ?demo
+  if (DEMO !== null) {
+    FEATURES.qrCode = true;
+    FEATURES.askToShare = true;
+    FEATURES.writeEmail = /-email/.test(DEMO); // ?demo=confirmed-email
+    FEATURES.copyText = /-copy/.test(DEMO);    // ?demo=confirmed-email-copy
+  }
+
+  // The email a signer can send to colleagues (FEATURES.writeEmail), in the signer's language.
+  var SITE = 'https://airisk.ch/';
+  var TEMPLATE = {
+    en: { subject: 'Open letter from Swiss academia on AI risk: open for signatures',
+          body: ['Dear …,', '',
+            'I have signed an open letter from the Swiss academic community on the risks of frontier AI. Ahead of the 2027 AI Summit in Geneva, it calls on the Federal Council to advocate for a global agreement: red lines for the most dangerous capabilities, binding safety standards and independent evaluation.', '',
+            'It would be great if as many colleagues as possible co-signed. You can read and sign it directly on the website, which takes about two minutes:', SITE, '',
+            'A one-page PDF to print or pass on:', SITE + 'statement.pdf', '',
+            'Signatures are being collected now, before the letter is published. All signatures are in a personal capacity.', '',
+            'Best regards,'] },
+    de: { subject: 'Offener Brief aus der Schweizer Wissenschaft zu KI-Risiken: jetzt unterschreiben',
+          body: ['Liebe/r …,', '',
+            'ich habe einen offenen Brief aus der Schweizer Wissenschaft zu den Risiken der fortgeschrittensten KI-Systeme unterschrieben. Mit Blick auf den KI-Gipfel 2027 in Genf fordert er den Bundesrat auf, sich für ein globales Abkommen starkzumachen: rote Linien für die gefährlichsten Fähigkeiten, verbindliche Sicherheitsstandards und unabhängige Prüfungen.', '',
+            'Es wäre schön, wenn möglichst viele Kolleginnen und Kollegen mitunterschreiben. Lesen und unterschreiben kann man den Brief direkt auf der Website, das dauert etwa zwei Minuten:', SITE + '#de', '',
+            'Und hier eine einseitige PDF-Version zum Ausdrucken oder Weitergeben:', SITE + 'statement.pdf', '',
+            'Die Unterschriften werden jetzt gesammelt, noch bevor der Brief veröffentlicht wird. Alle unterschreiben als Privatperson, nicht im Namen ihrer Hochschule.', '',
+            'Beste Grüsse'] },
+    fr: { subject: 'Lettre ouverte du corps académique suisse sur les risques liés à l’IA : appel à signatures',
+          body: ['Cher/Chère …,', '',
+            'J’ai signé une lettre ouverte du corps académique suisse sur les risques liés à l’IA de pointe. En vue du Sommet sur l’IA de 2027 à Genève, elle appelle le Conseil fédéral à plaider en faveur d’un accord mondial : des lignes rouges pour les capacités les plus dangereuses, des normes de sécurité contraignantes et une évaluation indépendante.', '',
+            'La lettre me semble mériter d’être lue. On peut la lire et la signer directement sur le site, cela prend environ deux minutes :', SITE + '#fr', '',
+            'Une version PDF d’une page, à imprimer ou à transmettre :', SITE + 'statement.pdf', '',
+            'Les signatures sont recueillies dès maintenant, avant la publication de la lettre. Toutes les signatures sont données à titre personnel.', '',
+            'Meilleures salutations,'] },
+    it: { subject: 'Lettera aperta del mondo accademico svizzero sui rischi dell’IA: raccolta firme',
+          body: ['Cara/Caro …,', '',
+            'ho firmato una lettera aperta del mondo accademico svizzero sui rischi dell’IA di frontiera. In vista del Vertice sull’IA del 2027 a Ginevra, chiede al Consiglio federale di impegnarsi per un accordo globale: linee rosse per le capacità più pericolose, standard di sicurezza vincolanti e valutazione indipendente.', '',
+            'Mi sembra una lettera che vale la pena leggere. Si può leggere e firmare direttamente sul sito, ci vogliono circa due minuti:', SITE + '#it', '',
+            'Una versione PDF di una pagina, da stampare o inoltrare:', SITE + 'statement.pdf', '',
+            'Le firme vengono raccolte ora, prima della pubblicazione della lettera. Tutte le firme sono a titolo personale.', '',
+            'Cordiali saluti'] }
+  };
+
+  var MSG = {
+    en: { thanks: 'Thank you for signing! We have sent you an email. Please confirm your signature with the link in it (check your spam folder if it does not arrive within a few minutes).',
+          thanksReply: 'Thank you for signing! We have sent you an email. Please reply to it to confirm your signature.',
+          confirming: 'Confirming your signature …',
+          confirmed: 'Thank you, your signature is confirmed. We will let you know when the letter is published.',
+          share: 'If the topic comes up with colleagues, a word from you makes the biggest difference. They can scan this QR code to read and sign the letter:',
+          showQr: 'Show QR code',
+          qrLater: 'You will always find it at the top of this page.',
+          writeIntro: 'Or send them a short email, we have drafted one:',
+          writeBtn: 'Open email draft',
+          copyBtn: 'Copy the text',
+          copied: 'Copied',
+          replaced: 'This confirmation link belongs to an earlier submission that you have since replaced. Please use the link in the most recent email we sent you.',
+          failed: 'Sorry, this confirmation link could not be verified. Please contact us so we can confirm your signature manually.' },
+    de: { thanks: 'Vielen Dank für Ihre Unterschrift! Wir haben Ihnen eine E-Mail geschickt. Bitte bestätigen Sie Ihre Unterschrift über den Link darin (falls sie nicht innert weniger Minuten ankommt, sehen Sie bitte im Spam-Ordner nach).',
+          thanksReply: 'Vielen Dank für Ihre Unterschrift! Wir haben Ihnen eine E-Mail geschickt. Bitte antworten Sie darauf, um Ihre Unterschrift zu bestätigen.',
+          confirming: 'Ihre Unterschrift wird bestätigt …',
+          confirmed: 'Vielen Dank, Ihre Unterschrift ist bestätigt. Wir melden uns, sobald der Brief veröffentlicht ist.',
+          share: 'Am meisten bewirkt ein persönliches Wort unter Kolleginnen und Kollegen. Über diesen QR-Code können sie den Brief gleich lesen und unterschreiben:',
+          showQr: 'QR-Code anzeigen',
+          qrLater: 'Sie finden den Code jederzeit oben auf dieser Seite unter «Show QR code».',
+          writeIntro: 'Oder schreiben Sie ihnen kurz, einen Entwurf haben wir vorbereitet:',
+          writeBtn: 'E-Mail-Entwurf öffnen',
+          copyBtn: 'Text kopieren',
+          copied: 'Kopiert',
+          draftLang: 'Entwurf:', langName: 'Deutsch',
+          replaced: 'Dieser Bestätigungslink gehört zu einer früheren Eingabe, die Sie inzwischen ersetzt haben. Bitte verwenden Sie den Link aus der neuesten E-Mail.',
+          failed: 'Dieser Bestätigungslink konnte leider nicht überprüft werden. Bitte kontaktieren Sie uns, damit wir Ihre Unterschrift manuell bestätigen können.' },
+    fr: { thanks: 'Merci pour votre signature ! Nous vous avons envoyé un e-mail. Veuillez confirmer votre signature via le lien qu’il contient (si vous ne le recevez pas d’ici quelques minutes, vérifiez vos spams).',
+          thanksReply: 'Merci pour votre signature ! Nous vous avons envoyé un e-mail. Veuillez y répondre pour confirmer votre signature.',
+          confirming: 'Confirmation de votre signature …',
+          confirmed: 'Merci, votre signature est confirmée. Nous vous informerons de la publication de la lettre.',
+          share: 'Si le sujet est abordé entre collègues, un mot de votre part est ce qui compte le plus. Avec ce code QR, ils peuvent lire et signer la lettre :',
+          showQr: 'Afficher le code QR',
+          qrLater: 'Vous le trouverez toujours en haut de cette page (« Show QR code »).',
+          writeIntro: 'Ou envoyez-leur quelques lignes, nous avons préparé un brouillon :',
+          writeBtn: 'Ouvrir le brouillon d’e-mail',
+          copyBtn: 'Copier le texte',
+          copied: 'Copié',
+          draftLang: 'Brouillon :', langName: 'Français',
+          replaced: 'Ce lien de confirmation correspond à un envoi antérieur que vous avez remplacé depuis. Veuillez utiliser le lien du dernier e-mail que nous vous avons envoyé.',
+          failed: 'Désolés, ce lien de confirmation n’a pas pu être vérifié. Veuillez nous contacter afin que nous confirmions votre signature manuellement.' },
+    it: { thanks: 'Grazie per la sua firma! Le abbiamo inviato un’e-mail. La preghiamo di confermare la firma tramite il link contenuto (se non arriva entro pochi minuti, controlli la cartella spam).',
+          thanksReply: 'Grazie per la sua firma! Le abbiamo inviato un’e-mail. La preghiamo di rispondere per confermare la firma.',
+          confirming: 'Conferma della firma in corso …',
+          confirmed: 'Grazie, la sua firma è confermata. La informeremo quando la lettera sarà pubblicata.',
+          share: 'Se l’argomento emerge tra colleghi, una sua parola è ciò che conta di più. Con questo codice QR possono leggere e firmare la lettera:',
+          showQr: 'Mostra il codice QR',
+          qrLater: 'Lo trova sempre in cima a questa pagina («Show QR code»).',
+          writeIntro: 'Oppure invii loro qualche riga, abbiamo preparato una bozza:',
+          writeBtn: 'Apri la bozza di e-mail',
+          copyBtn: 'Copia il testo',
+          copied: 'Copiato',
+          draftLang: 'Bozza:', langName: 'Italiano',
+          replaced: 'Questo link di conferma appartiene a un invio precedente che ha nel frattempo sostituito. La preghiamo di usare il link dell’e-mail più recente.',
+          failed: 'Purtroppo non è stato possibile verificare questo link di conferma. La preghiamo di contattarci per confermare la firma manualmente.' }
+  };
+  function flash(text, isError, extra) {
+    var el = document.getElementById('flash');
+    el.textContent = text;
+    if (extra) el.appendChild(extra);
+    el.className = 'flash' + (isError ? ' error' : '');
+    el.hidden = false;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  function msgs(lang) { return MSG[lang] || MSG.en; }
+  function hashLang() { var l = (location.hash || '').slice(1); return MSG[l] ? l : 'en'; }
+
+  document.querySelectorAll('.sign-btn').forEach(function (btn) {
+    btn.addEventListener('click', function (ev) {
+      if (!window.Tally) return; // widget not loaded: fall back to the plain link
+      ev.preventDefault();
+      var lang = (btn.closest('[lang]') || document.documentElement).getAttribute('lang') || 'en';
+      Tally.openPopup(TALLY_FORM_ID, {
+        layout: 'modal',
+        width: 700,
+        hiddenFields: { lang: lang },
+        onSubmit: function () {
+          var m = msgs(lang);
+          flash(CONFIRM_ENDPOINT ? m.thanks : m.thanksReply);
+        }
+      });
+    });
+  });
+
+  (function handleConfirmLink() {
+    var q = new URLSearchParams(location.search);
+    var id = q.get('confirm'), t = q.get('t');
+    if (!id || !t || !CONFIRM_ENDPOINT) return;
+    var lang = hashLang(), m = msgs(lang);
+    history.replaceState(null, '', location.pathname + location.hash);
+    flash(m.confirming);
+    fetch(CONFIRM_ENDPOINT + '?id=' + encodeURIComponent(id) + '&t=' + encodeURIComponent(t))
+      .then(function (r) { return r.json(); })
+      .then(function (res) { if (res && res.ok) flash(m.confirmed, false, shareNote(lang)); else flash(res && res.reason === 'replaced' ? m.replaced : m.failed, true); })
+      .catch(function () { flash(m.failed, true); });
+  })();
+
+  // "Show QR code": a full-screen QR code, so a signer can let a colleague
+  // scan it from their phone. Tap anywhere or press Esc to close.
+  function qrSupported() { return !!document.getElementById('qr-dialog').showModal; } // false in very old browsers
+  function showQr() {
+    var dlg = document.getElementById('qr-dialog');
+    dlg.showModal();
+    dlg.focus();
+  }
+  (function qrDialog() {
+    if (!qrSupported()) return;
+    var dlg = document.getElementById('qr-dialog');
+    dlg.addEventListener('click', function () { dlg.close(); });
+    document.getElementById('show-qr').addEventListener('click', showQr);
+    if (FEATURES.qrCode) document.getElementById('qr-link').hidden = false;
+  })();
+
+  // After confirming: the request to mention the letter to colleagues (FEATURES.askToShare).
+  function shareNote(lang) {
+    if (!FEATURES.askToShare || !qrSupported()) return null;
+    var m = msgs(lang);
+    var note = document.createElement('span');
+    note.className = 'flash-share';
+    note.appendChild(document.createTextNode(m.share + ' '));
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'link-btn';
+    btn.textContent = m.showQr;
+    btn.addEventListener('click', showQr);
+    note.appendChild(btn);
+    // Where to find the QR code again later (only true once the link at the top is live).
+    if (FEATURES.qrCode) {
+      var later = document.createElement('small');
+      later.className = 'flash-later';
+      later.textContent = m.qrLater;
+      note.appendChild(later);
+    }
+    if (FEATURES.writeEmail) note.appendChild(emailLine(m, lang));
+    return note;
+  }
+
+  // "Open email draft" opens the signer's email program with TEMPLATE filled in
+  // (FEATURES.writeEmail). This needs an email program set up for mailto: links, which
+  // webmail users often do not have: for them, "Copy the text" (FEATURES.copyText).
+  function emailLine(m, lang) {
+    var cur = TEMPLATE[lang] ? lang : 'en';
+    function tpl() { return TEMPLATE[cur]; }
+    function body() { return tpl().body.join('\n'); }
+    var line = document.createElement('span');
+    line.className = 'flash-email';
+    line.appendChild(document.createTextNode(m.writeIntro + ' '));
+    var write = document.createElement('a');
+    write.className = 'link-btn';
+    function setHref() {
+      write.href = 'mailto:?subject=' + encodeURIComponent(tpl().subject) + '&body=' + encodeURIComponent(body().replace(/\n/g, '\r\n'));
+    }
+    setHref();
+    line.appendChild(write);
+    if (FEATURES.copyText) {
+      line.appendChild(document.createTextNode(' · '));
+      var copy = document.createElement('button');
+      copy.type = 'button';
+      copy.className = 'link-btn flash-copy';
+      copy.addEventListener('click', function () {
+        copyToClipboard(body()).then(function () {
+          copy.textContent = msgs(cur).copied + ' ✓';
+          setTimeout(setLabels, 2500);
+        }, function () { // copying refused: show the text, selected, to copy by hand
+          var box = line.querySelector('textarea') || line.appendChild(document.createElement('textarea'));
+          box.className = 'flash-text';
+          box.readOnly = true;
+          box.rows = 10;
+          box.value = body();
+          box.focus();
+          box.select();
+        });
+      });
+      line.appendChild(copy);
+    }
+    function setLabels() { // the buttons speak the language of the draft they produce
+      write.textContent = msgs(cur).writeBtn;
+      write.lang = cur;
+      if (copy) { copy.textContent = msgs(cur).copyBtn; copy.lang = cur; }
+    }
+    setLabels();
+    // Signers who signed in German, French or Italian can switch the draft to English,
+    // for colleagues outside their language region.
+    if (cur !== 'en' && m.draftLang) {
+      var sw = document.createElement('small');
+      sw.className = 'flash-lang';
+      sw.appendChild(document.createTextNode(m.draftLang + ' '));
+      [[cur, m.langName], ['en', 'English']].forEach(function (opt, i) {
+        if (i) sw.appendChild(document.createTextNode(' · '));
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'link-btn';
+        b.lang = opt[0];
+        b.textContent = opt[1];
+        b.addEventListener('click', function () {
+          cur = opt[0];
+          setHref();
+          setLabels();
+          var box = line.querySelector('textarea');
+          if (box) box.remove();
+          mark();
+        });
+        sw.appendChild(b);
+      });
+      function mark() {
+        sw.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.lang === cur)); });
+      }
+      mark();
+      line.appendChild(sw);
+    }
+    return line;
+  }
+  function copyToClipboard(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return new Promise(function (resolve, reject) { // give up after 1.5 s if the browser does not answer
+        navigator.clipboard.writeText(text).then(resolve, reject);
+        setTimeout(reject, 1500);
+      });
+    }
+    return new Promise(function (resolve, reject) { // older browsers, and pages opened from a file
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = document.execCommand('copy');
+      ta.remove();
+      if (ok) resolve(); else reject();
+    });
+  }
+
+  function openLang() {
+    var el = location.hash && document.getElementById(location.hash.slice(1));
+    if (el && el.tagName === 'DETAILS') { el.open = true; el.scrollIntoView(); }
+  }
+  window.addEventListener('hashchange', openLang);
+  openLang();
+
+  // ?demo: preview the features above (links in demo/index.html).
+  // ?demo=signed and ?demo=confirmed show the messages after signing and after confirming;
+  // ?demo=confirmed-email and ?demo=confirmed-email-copy add the email buttons (see FEATURES).
+  (function demo() {
+    if (DEMO === null) return;
+    var notice = document.createElement('p');
+    notice.className = 'demo-notice';
+    notice.innerHTML = '<strong>Demo.</strong> Sample screens of the signing flow; nothing here is a real signature. <a href="demo/index.html">All demos</a>';
+    var flashEl = document.getElementById('flash');
+    flashEl.parentNode.insertBefore(notice, flashEl);
+    var lang = hashLang(), m = msgs(lang);
+    if (DEMO === 'signed') flash(m.thanks);
+    if (/^confirmed/.test(DEMO)) { // like the real confirmation: a moment of "Confirming …" first
+      flash(m.confirming);
+      setTimeout(function () { flash(m.confirmed, false, shareNote(lang)); }, 800);
+    }
+  })();
+</script>
+</body>
+</html>
